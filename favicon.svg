@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Haus Stark">
+  <rect width="64" height="64" rx="14" fill="#1E211E"/>
+  <path d="M14 34L32 18L50 34" fill="none" stroke="#F7F4EF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="49" text-anchor="middle" fill="#F7F4EF" font-family="Georgia, serif" font-size="16" letter-spacing="1.5">HS</text>
+</svg>

@@ -1,0 +1,664 @@
+/* ==========================================================================
+   Haus Stark - Damüls (Vorarlberg)
+   Interaktive Steuerung: Saison-Wechsel, Glas-Header, Scroll-Übergänge,
+   Zimmer-Karussells, Fullscreen-Lightbox, Akkordeon & Anfrageformular
+   ========================================================================== */
+
+(function () {
+    'use strict';
+
+    // ===== SAISON-KONFIGURATION (ZEIGT AUTOMATISCH NUR DIE AKTUELLE SAISON) =====
+    const SEASON_CONFIG = {
+        winter: {
+            bodyClass: 'season-winter',
+            heroLocation: 'Wintersaison · Damüls, 1.430 m',
+            heroTxt: 'Ruhiges Ferienhaus am Waldrand im Bregenzerwald. Direkt am Schnee, mitten im schneereichsten Dorf der Alpen.',
+            label: 'Aktuell: Wintersaison',
+            title: 'Winter in Damüls',
+            lead: 'Damüls zählt zu den schneereichsten Orten der Alpen. Im Skigebiet Damüls-Mellau erwarten Sie weitläufige Abfahrten, familienfreundliche Hänge und ruhige Winterwege.',
+            image: 'images/damuels-skitag-editorial.jpg',
+            alt: 'Familie auf Skiern im tiefen Schnee in Damüls mit Blick auf die verschneiten Berge',
+            caption: 'Aufnahme vor Ort in Damüls im Winter',
+            lightboxCaption: 'Winter in Damüls: Direkt auf die Ski',
+            activities: [
+                'Skifahren und Snowboarden im Skigebiet Damüls-Mellau',
+                'Langlaufen auf gepflegten Höhenloipen',
+                'Winterwandern und Schneeschuh-Touren',
+                'Rodeln auf der beleuchteten Naturrodelbahn'
+            ]
+        },
+        sommer: {
+            bodyClass: 'season-summer',
+            heroLocation: 'Sommersaison · Damüls, 1.430 m',
+            heroTxt: 'Ruhiges Ferienhaus am Waldrand im Bregenzerwald. Ausgangspunkt für rund 300 km Höhenwege und blühende Alpen.',
+            label: 'Aktuell: Sommersaison',
+            title: 'Sommer in Damüls',
+            lead: 'Im Sommer erschließen sich rund um Damüls blühende Alpwiesen, klare Bergseen und bewirtschaftete Hütten im Bregenzerwald.',
+            image: 'images/damuels-saison-sommer.jpg',
+            alt: 'Sommerliche Alpwiesen mit Holzhütte und schroffen Kalkgipfeln rund um Damüls',
+            caption: 'Sommerlandschaft rund um Damüls im Bregenzerwald',
+            lightboxCaption: 'Sommer in Damüls: Alpwiesen und Höhenwege',
+            activities: [
+                'Wandern auf rund 300 km markierten Wegen',
+                'Mountainbike- und E-Bike-Routen ab Damüls',
+                'Einkehr auf traditionellen Alpen und Berghütten',
+                'Bergbahnen und Ausflüge mit der Bregenzerwald Gäste-Card'
+            ]
+        },
+        herbst: {
+            bodyClass: 'season-autumn',
+            heroLocation: 'Herbstzeit · Damüls, 1.430 m',
+            heroTxt: 'Ruhiges Ferienhaus am Waldrand im Bregenzerwald. Goldene Lärchenwälder, klare Fernsicht und ruhige Tage am Berg.',
+            label: 'Aktuell: Herbstzeit',
+            title: 'Herbst in Damüls',
+            lead: 'Wenn sich die Lärchen färben und die Luft besonders klar wird, zeigt sich Damüls von seiner ruhigen, genussvollen Seite.',
+            image: 'images/damuels-saison-herbst.jpg',
+            alt: 'Goldene Lärchen entlang eines Bergwegs mit Talnebel und Gipfeln in Damüls',
+            caption: 'Goldener Berg-Herbst rund um Damüls',
+            lightboxCaption: 'Herbst in Damüls: Goldene Lärchen und Fernsicht',
+            activities: [
+                'Panoramawanderungen bei weiter Herbstfernsicht',
+                'Regionale Küche entlang der Käsestraße Bregenzerwald',
+                'Traditionelle Alpfahrt und herbstliche Dorffeste',
+                'Ruhige Tage zum Abschalten auf 1.430 Metern'
+            ]
+        }
+    };
+
+    const SEASON_ALIASES = {
+        winter: 'winter',
+        sommer: 'sommer',
+        summer: 'sommer',
+        herbst: 'herbst',
+        autumn: 'herbst'
+    };
+
+    function detectInitialSeason() {
+        const params = new URLSearchParams(window.location.search);
+        const querySeason = params.get('season');
+        if (querySeason && SEASON_ALIASES[querySeason.toLowerCase()]) {
+            return SEASON_ALIASES[querySeason.toLowerCase()];
+        }
+
+        const month = new Date().getMonth() + 1;
+        if (month === 11 || month === 12 || month <= 3) return 'winter';
+        if (month >= 4 && month <= 8) return 'sommer';
+        return 'herbst';
+    }
+
+    function setTextIfExists(id, value) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+    }
+
+    function applySeason(seasonKey) {
+        const key = SEASON_CONFIG[seasonKey] ? seasonKey : 'winter';
+        const cfg = SEASON_CONFIG[key];
+
+        document.body.classList.remove('season-winter', 'season-summer', 'season-autumn');
+        document.body.classList.add(cfg.bodyClass);
+
+        setTextIfExists('heroLocation', cfg.heroLocation);
+        setTextIfExists('heroText', cfg.heroTxt);
+        setTextIfExists('seasonLabel', cfg.label);
+        setTextIfExists('seasonTitle', cfg.title);
+        setTextIfExists('seasonLead', cfg.lead);
+        setTextIfExists('seasonCaption', cfg.caption);
+
+        const seasonImg = document.getElementById('seasonImage');
+        const seasonTrigger = document.getElementById('seasonImageTrigger');
+        if (seasonImg) {
+            seasonImg.src = cfg.image;
+            seasonImg.alt = cfg.alt;
+        }
+        if (seasonTrigger) {
+            seasonTrigger.dataset.singleLightbox = cfg.image;
+            seasonTrigger.dataset.caption = cfg.lightboxCaption;
+        }
+
+        const list = document.getElementById('seasonActivities');
+        if (list && Array.isArray(cfg.activities)) {
+            list.innerHTML = '';
+            cfg.activities.forEach((itemText) => {
+                const li = document.createElement('li');
+                li.textContent = itemText;
+                list.appendChild(li);
+            });
+        }
+    }
+
+    // ===== HERO DROHNENVIDEO & KAMERAFAHRT =====
+    function initHeroMotion() {
+        const hero = document.getElementById('home');
+        const toggleBtn = document.getElementById('heroMotionToggle');
+        const video = document.getElementById('heroVideo');
+        if (!hero) return;
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isWinter = () => document.body.classList.contains('season-winter');
+        let videoActive = false;
+
+        function updateToggleLabel(isPaused) {
+            if (!toggleBtn) return;
+            const useVideoLabel = videoActive && isWinter();
+            const label = useVideoLabel
+                ? (isPaused ? 'Video abspielen' : 'Video pausieren')
+                : (isPaused ? 'Kamerafahrt starten' : 'Kamerafahrt pausieren');
+            toggleBtn.textContent = label;
+            toggleBtn.setAttribute('aria-pressed', String(isPaused));
+            toggleBtn.setAttribute('aria-label', label);
+        }
+
+        if (video && video.querySelector('source')) {
+            if (reducedMotion) {
+                video.pause();
+            } else {
+                const onReady = () => {
+                    videoActive = true;
+                    video.classList.add('is-ready');
+                    if (isWinter()) {
+                        video.play().catch(() => {});
+                    } else {
+                        video.pause();
+                    }
+                    updateToggleLabel(hero.classList.contains('is-paused'));
+                };
+                if (video.readyState >= 2) {
+                    onReady();
+                } else {
+                    video.addEventListener('canplay', onReady, { once: true });
+                    video.addEventListener('loadeddata', onReady, { once: true });
+                }
+            }
+        }
+
+        if (!toggleBtn) return;
+        updateToggleLabel(false);
+
+        toggleBtn.addEventListener('click', () => {
+            const isPaused = hero.classList.toggle('is-paused');
+            updateToggleLabel(isPaused);
+
+            if (video && videoActive && isWinter()) {
+                if (isPaused) {
+                    video.pause();
+                } else {
+                    video.play().catch(() => {});
+                }
+            }
+        });
+    }
+
+    // ===== WILLKOMMEN-RODELVIDEO (STARTET IM SICHTBEREICH, TONLOS) =====
+    function initWelcomeVideo() {
+        const video = document.getElementById('welcomeVideo');
+        const toggleBtn = document.getElementById('welcomeVideoToggle');
+        if (!video) return;
+
+        const wrap = video.closest('.media-video-wrap');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let userPaused = reducedMotion;
+
+        function syncState(paused) {
+            if (wrap) wrap.classList.toggle('is-paused', paused);
+            if (toggleBtn) {
+                toggleBtn.setAttribute('aria-pressed', String(paused));
+                toggleBtn.setAttribute('aria-label', paused ? 'Video abspielen' : 'Video pausieren');
+                toggleBtn.textContent = paused ? '▶' : '❚❚';
+            }
+        }
+
+        if (reducedMotion) {
+            video.pause();
+            syncState(true);
+        } else {
+            syncState(false);
+        }
+
+        function togglePlayback() {
+            if (video.paused) {
+                userPaused = false;
+                video.play().catch(() => {});
+                syncState(false);
+            } else {
+                userPaused = true;
+                video.pause();
+                syncState(true);
+            }
+        }
+
+        video.addEventListener('click', togglePlayback);
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                togglePlayback();
+            });
+        }
+
+        if (!reducedMotion && 'IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (userPaused) return;
+                        if (entry.isIntersecting) {
+                            video.play().catch(() => {});
+                            syncState(false);
+                        } else {
+                            video.pause();
+                        }
+                    });
+                },
+                { threshold: 0.25 }
+            );
+            observer.observe(video);
+        }
+    }
+
+    // ===== SCHWEBENDER HEADER (TRANSPARENT ÜBER HERO, MILCHIG BEIM SCROLLEN) =====
+    function initFloatingHeader() {
+        const header = document.getElementById('siteHeader');
+        if (!header) return;
+
+        const hero = document.querySelector('.hero');
+        if (!hero) {
+            // Unterseiten ohne dunkles Hero-Foto starten direkt im milchigen Zustand
+            header.classList.add('is-scrolled');
+            return;
+        }
+
+        if (!('IntersectionObserver' in window)) {
+            header.classList.add('is-scrolled');
+            return;
+        }
+
+        const sentinel = document.createElement('div');
+        sentinel.setAttribute('aria-hidden', 'true');
+        sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:48px;pointer-events:none;';
+        hero.prepend(sentinel);
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    header.classList.toggle('is-scrolled', !entry.isIntersecting);
+                });
+            },
+            { threshold: 0 }
+        );
+
+        observer.observe(sentinel);
+    }
+
+    // ===== WEICHE SCROLL-ÜBERGÄNGE (INTERSECTION OBSERVER) =====
+    function initScrollReveals() {
+        const revealEls = document.querySelectorAll('.reveal');
+        if (!revealEls.length) return;
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+            revealEls.forEach((el) => el.classList.add('is-visible'));
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            }
+        );
+
+        revealEls.forEach((el) => observer.observe(el));
+    }
+
+    // ===== NAVIGATION / MOBILES MENÜ =====
+    function initNavigation() {
+        const burgerBtn = document.getElementById('burgerBtn');
+        const navLinks = document.getElementById('navLinks');
+        if (!burgerBtn || !navLinks) return;
+
+        function setMenuOpen(isOpen) {
+            navLinks.classList.toggle('active', isOpen);
+            burgerBtn.setAttribute('aria-expanded', String(isOpen));
+            burgerBtn.setAttribute('aria-label', isOpen ? 'Menü schließen' : 'Menü öffnen');
+            burgerBtn.textContent = isOpen ? '✕' : '☰';
+        }
+
+        burgerBtn.addEventListener('click', () => {
+            setMenuOpen(!navLinks.classList.contains('active'));
+        });
+
+        navLinks.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                setMenuOpen(false);
+            }
+        });
+    }
+
+    // ===== ZIMMER-KARUSSELL =====
+    const carouselState = {};
+
+    function getCarouselSlides(roomId) {
+        const carousel = document.getElementById('carousel-' + roomId);
+        return carousel ? Array.from(carousel.querySelectorAll('.carousel-slide')) : [];
+    }
+
+    function updateCarousel(roomId) {
+        const carousel = document.getElementById('carousel-' + roomId);
+        const track = document.getElementById('track-' + roomId);
+        if (!carousel || !track) return;
+
+        const currentIdx = carouselState[roomId] || 0;
+        track.style.transform = `translateX(-${currentIdx * 100}%)`;
+
+        carousel.querySelectorAll('.indicator').forEach((ind, idx) => {
+            ind.classList.toggle('active', idx === currentIdx);
+        });
+    }
+
+    function moveCarousel(roomId, dir) {
+        const slides = getCarouselSlides(roomId);
+        if (!slides.length) return;
+        const current = carouselState[roomId] || 0;
+        carouselState[roomId] = (current + dir + slides.length) % slides.length;
+        updateCarousel(roomId);
+    }
+
+    function goToSlide(roomId, index) {
+        const slides = getCarouselSlides(roomId);
+        if (!slides.length) return;
+        const safeIndex = Math.max(0, Math.min(index, slides.length - 1));
+        carouselState[roomId] = safeIndex;
+        updateCarousel(roomId);
+    }
+
+    function initCarousels(openGalleryLightbox) {
+        document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+            const roomId = carousel.dataset.carousel;
+            carouselState[roomId] = 0;
+
+            let touchStartX = 0;
+            carousel.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].clientX;
+            }, { passive: true });
+
+            carousel.addEventListener('touchend', (e) => {
+                const deltaX = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(deltaX) > 45) {
+                    moveCarousel(roomId, deltaX < 0 ? 1 : -1);
+                }
+            }, { passive: true });
+
+            carousel.querySelectorAll('.carousel-slide').forEach((slide, idx) => {
+                slide.addEventListener('click', () => {
+                    openGalleryLightbox(roomId, idx);
+                });
+            });
+        });
+
+        document.querySelectorAll('[data-carousel-move]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const roomId = btn.dataset.carouselMove;
+                const dir = Number(btn.dataset.dir || 1);
+                moveCarousel(roomId, dir);
+            });
+        });
+
+        document.querySelectorAll('[data-carousel-goto]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const roomId = btn.dataset.carouselGoto;
+                const index = Number(btn.dataset.index || 0);
+                goToSlide(roomId, index);
+            });
+        });
+
+        document.querySelectorAll('[data-lightbox-room]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const roomId = btn.dataset.lightboxRoom;
+                const activeIndex = carouselState[roomId] || 0;
+                openGalleryLightbox(roomId, activeIndex);
+            });
+        });
+    }
+
+    // ===== FULLSCREEN-LIGHTBOX =====
+    function initLightbox() {
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxCounter = document.getElementById('lightboxCounter');
+        const btnClose = document.getElementById('lightboxClose');
+        const btnPrev = document.getElementById('lightboxPrev');
+        const btnNext = document.getElementById('lightboxNext');
+
+        if (!lightbox || !lightboxImg) {
+            return { openGallery: () => {}, openSingle: () => {} };
+        }
+
+        let items = [];
+        let currentIndex = 0;
+        let lastFocusedElement = null;
+
+        function renderLightbox() {
+            if (!items.length) return;
+            const item = items[currentIndex];
+            lightboxImg.src = item.src;
+            lightboxImg.alt = item.caption || 'Haus Stark Galerie';
+            lightboxImg.classList.toggle('is-graded', Boolean(item.graded));
+            lightboxCaption.textContent = item.caption || '';
+
+            const hasMultiple = items.length > 1;
+            btnPrev.classList.toggle('is-hidden', !hasMultiple);
+            btnNext.classList.toggle('is-hidden', !hasMultiple);
+            lightboxCounter.textContent = hasMultiple ? `${currentIndex + 1} / ${items.length}` : '';
+        }
+
+        function showLightbox(newItems, startIdx) {
+            if (!newItems.length) return;
+            lastFocusedElement = document.activeElement;
+            items = newItems;
+            currentIndex = startIdx || 0;
+            renderLightbox();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            btnClose.focus();
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+            if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+                lastFocusedElement.focus();
+            }
+        }
+
+        function navigateLightbox(dir) {
+            if (items.length <= 1) return;
+            currentIndex = (currentIndex + dir + items.length) % items.length;
+            renderLightbox();
+        }
+
+        btnClose.addEventListener('click', closeLightbox);
+        btnPrev.addEventListener('click', () => navigateLightbox(-1));
+        btnNext.addEventListener('click', () => navigateLightbox(1));
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        let lbTouchStartX = 0;
+        lightbox.addEventListener('touchstart', (e) => {
+            lbTouchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+
+        lightbox.addEventListener('touchend', (e) => {
+            const deltaX = e.changedTouches[0].clientX - lbTouchStartX;
+            if (Math.abs(deltaX) > 45) {
+                navigateLightbox(deltaX < 0 ? 1 : -1);
+            }
+        }, { passive: true });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') navigateLightbox(-1);
+            if (e.key === 'ArrowRight') navigateLightbox(1);
+        });
+
+        function openGallery(roomId, startIdx) {
+            const slides = getCarouselSlides(roomId);
+            const galleryItems = slides.map((slide) => ({
+                src: slide.dataset.full,
+                caption: slide.dataset.caption || '',
+                graded: slide.classList.contains('is-graded')
+            }));
+            showLightbox(galleryItems, startIdx);
+        }
+
+        function openSingle(src, caption) {
+            showLightbox([{ src, caption }], 0);
+        }
+
+        document.querySelectorAll('[data-single-lightbox]').forEach((el) => {
+            el.addEventListener('click', () => {
+                openSingle(el.dataset.singleLightbox, el.dataset.caption || '');
+            });
+        });
+
+        return { openGallery, openSingle };
+    }
+
+    // ===== ZIMMER-DETAILS (AKKORDEON) & DIREKTANFRAGE =====
+    function initRoomDetails() {
+        document.querySelectorAll('[data-toggle-details]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const roomId = btn.dataset.toggleDetails;
+                const details = document.getElementById('details-' + roomId);
+                if (!details) return;
+
+                const isCurrentlyOpen = details.classList.contains('active');
+
+                document.querySelectorAll('.room-details').forEach((panel) => {
+                    panel.classList.remove('active');
+                });
+                document.querySelectorAll('[data-toggle-details]').forEach((otherBtn) => {
+                    otherBtn.classList.remove('active');
+                    otherBtn.setAttribute('aria-expanded', 'false');
+                    const label = otherBtn.querySelector('.expand-btn-text');
+                    if (label) label.textContent = 'Details & Preise';
+                });
+
+                if (!isCurrentlyOpen) {
+                    details.classList.add('active');
+                    btn.classList.add('active');
+                    btn.setAttribute('aria-expanded', 'true');
+                    const label = btn.querySelector('.expand-btn-text');
+                    if (label) label.textContent = 'Details ausblenden';
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-inquire-room]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const roomName = btn.dataset.inquireRoom;
+                const roomSelect = document.getElementById('roomSelect');
+                const contactSection = document.getElementById('kontakt');
+
+                if (roomSelect && roomName) {
+                    roomSelect.value = roomName;
+                }
+                if (contactSection) {
+                    contactSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    }
+
+    // ===== ANFRAGEFORMULAR =====
+    function initInquiryForm() {
+        const form = document.getElementById('inquiryForm');
+        const feedback = document.getElementById('formFeedback');
+        if (!form || !feedback) return;
+
+        const arrivalInput = document.getElementById('arrivalDate');
+        const departureInput = document.getElementById('departureDate');
+
+        if (arrivalInput && departureInput) {
+            arrivalInput.addEventListener('change', () => {
+                if (arrivalInput.value) {
+                    departureInput.min = arrivalInput.value;
+                }
+            });
+        }
+
+        function showFeedback(type, message) {
+            feedback.className = 'form-feedback is-visible ' + (type === 'success' ? 'is-success' : 'is-error');
+            feedback.textContent = message;
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = (document.getElementById('guestName')?.value || '').trim();
+            const email = (document.getElementById('guestEmail')?.value || '').trim();
+            const arrival = arrivalInput?.value || '';
+            const departure = departureInput?.value || '';
+            const consent = document.getElementById('privacyConsent')?.checked || false;
+
+            if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showFeedback('error', 'Bitte geben Sie Ihren Namen und eine gültige E-Mail-Adresse an.');
+                return;
+            }
+
+            if (arrival && departure && departure <= arrival) {
+                showFeedback('error', 'Das Abreisedatum muss nach dem Anreisedatum liegen.');
+                return;
+            }
+
+            if (!consent) {
+                showFeedback('error', 'Bitte bestätigen Sie den Hinweis zur Datenschutzerklärung.');
+                return;
+            }
+
+            const chosenRoom = document.getElementById('roomSelect')?.value;
+            const roomNote = chosenRoom ? ` für ${chosenRoom}` : '';
+
+            showFeedback(
+                'success',
+                `Vielen Dank, ${name}. Ihre unverbindliche Anfrage${roomNote} wurde im Entwurfsmodus geprüft. Für den Live-Betrieb wird das Formular an Ihren Mailserver angebunden.`
+            );
+            form.reset();
+        });
+    }
+
+    // ===== INITIALISIERUNG =====
+    document.addEventListener('DOMContentLoaded', () => {
+        setTextIfExists('currentYear', String(new Date().getFullYear()));
+
+        const initialSeason = detectInitialSeason();
+        applySeason(initialSeason);
+
+        initHeroMotion();
+        initWelcomeVideo();
+        initFloatingHeader();
+        initScrollReveals();
+        initNavigation();
+        const lightbox = initLightbox();
+        initCarousels(lightbox.openGallery);
+        initRoomDetails();
+        initInquiryForm();
+    });
+})();

@@ -1,0 +1,25 @@
+# Lokale Agent-Skills & Tooling
+.agents/
+
+# Alte Entwürfe & Vergleichsversionen
+homepage_V*.html
+* - Kopie.*
+ChatGPT/
+Claude/
+Gemini/
+
+# Unbearbeitete Rohmedien, Archivbild mit Wasserzeichen & ungenutzte Dateien
+images/23694940_0_n.webp
+images/PXL_20221211_131735185.jpg
+images/PXL_20240114_124327961.jpg
+images/PXL_20261129_082519317.mp4
+images/damuels-haus-stark-haus-stark-aussenansicht-_1.jpg
+images/damuels-winterweg-editorial.jpg
+
+# Geheimnisse, Logs & OS-Dateien
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

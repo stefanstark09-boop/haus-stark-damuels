@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ferienhaus Haus Stark in Damüls (Vorarlberg) auf 1.430 m: ruhige Zimmer, direkte Nähe zu Pisten und Wanderwegen und persönliche Gastfreundschaft im Bregenzerwald.">
+    <meta property="og:title" content="Haus Stark, Ferienhaus in Damüls (Vorarlberg)">
+    <meta property="og:description" content="Ruhiges Ferienhaus auf 1.430 Metern im Bregenzerwald. Direkt am Schnee, offen für alle Jahreszeiten.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/haus-stark-drone-aerial.jpg">
+    <title>Haus Stark, Damüls (Vorarlberg)</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,45,300..500;1,9..144,45,300..400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="season-winter">
+
+    <!-- Schmale schwebende Kopfzeile (transparent über Hero, milchig beim Scrollen) -->
+    <header class="site-header" id="siteHeader">
+        <nav class="navbar" aria-label="Hauptnavigation">
+            <a href="#home" class="logo">
+                Haus Stark
+                <span class="logo-place">Damüls</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#willkommen">Über uns</a></li>
+                <li><a href="#zimmer">Zimmer</a></li>
+                <li><a href="#aktuell">Aktuell</a></li>
+                <li><a href="#ausstattung">Haus</a></li>
+                <li><a href="#kontakt" class="btn-nav">Anfragen</a></li>
+            </ul>
+            <button type="button" class="burger" id="burgerBtn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navLinks">☰</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero: Großer Cinematic-Drohnenflug über Haus Stark (+ optionaler MP4-Slot) -->
+        <section class="hero" id="home">
+            <div class="hero-bg winter" aria-hidden="true"></div>
+            <div class="hero-bg summer" aria-hidden="true"></div>
+            <div class="hero-bg autumn" aria-hidden="true"></div>
+
+            <!-- Echtes 720p-Drohnenvideo über Haus Stark (Winter-Hero mit Luftbild-Poster als Fallback) -->
+            <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="images/haus-stark-drone-aerial.jpg" aria-hidden="true">
+                <source src="videos/haus-stark-drone.mp4" type="video/mp4">
+            </video>
+
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <p class="hero-location" id="heroLocation">Wintersaison · Damüls, 1.430 m</p>
+                    <h1>Haus Stark in Damüls</h1>
+                    <p class="hero-text" id="heroText">Ruhiges Ferienhaus am Waldrand im Bregenzerwald. Direkt am Schnee, mitten im schneereichsten Dorf der Alpen.</p>
+                    <div class="hero-actions">
+                        <a href="#zimmer" class="btn-primary">Zimmer entdecken</a>
+                        <a href="#kontakt" class="hero-link">Anfragen</a>
+                    </div>
+                </div>
+
+                <button type="button" class="hero-motion-toggle" id="heroMotionToggle" aria-pressed="false" aria-label="Kamerafahrt im Hintergrund pausieren">
+                    Kamerafahrt pausieren
+                </button>
+            </div>
+        </section>
+
+        <!-- Über uns: Großzügiger asymmetrischer Bild-Text-Bereich -->
+        <section class="welcome-section" id="willkommen">
+            <div class="container">
+                <div class="welcome-grid">
+                    <div class="welcome-copy reveal">
+                        <h2>Ankommen auf 1.430 Metern</h2>
+                        <p>Unser familiär geführtes Ferienhaus liegt ruhig am Waldrand von Damüls im Bregenzerwald. Im Winter starten Sie unmittelbar ins schneereiche Skigebiet, im Sommer und Herbst direkt auf die umliegenden Höhenwege.</p>
+                        <p>Viel natürliches Holz, lichtdurchflutete Räume und eine entspannte Atmosphäre schaffen den passenden Rahmen für erholsame Tage zu zweit oder mit der ganzen Familie.</p>
+                        <p class="welcome-signature">Ihre Familie Stark</p>
+
+                        <div class="welcome-facts">
+                            <div class="fact-item">
+                                <strong>1.430 m</strong>
+                                <span>Seehöhe</span>
+                            </div>
+                            <div class="fact-item">
+                                <strong>3 Kategorien</strong>
+                                <span>Zimmer &amp; Familie</span>
+                            </div>
+                            <div class="fact-item">
+                                <strong>Ganzjährig</strong>
+                                <span>Winter, Sommer, Herbst</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="welcome-media reveal reveal-delay-1">
+                        <figure class="media-frame media-frame-main">
+                            <button type="button" class="media-trigger" data-single-lightbox="images/haus-stark-aussen-editorial.jpg" data-caption="Haus Stark in Damüls: Außenansicht im Winter" aria-label="Außenansicht von Haus Stark im Winter vergrößern">
+                                <img src="images/haus-stark-aussen-editorial.jpg" alt="Außenansicht von Haus Stark in Damüls mit verschneitem Dach vor Tannenwald">
+                            </button>
+                            <figcaption class="media-caption">Haus Stark am Waldrand im Winter</figcaption>
+                        </figure>
+
+                        <figure class="media-frame media-frame-offset">
+                            <div class="media-video-wrap">
+                                <video class="welcome-video" id="welcomeVideo" autoplay muted loop playsinline preload="metadata" poster="images/haus-stark-rodeln-poster.jpg" aria-label="Schlittenzug startet direkt an der Holztreppe von Haus Stark ins Damülser Winterpanorama">
+                                    <source src="videos/haus-stark-rodeln.mp4" type="video/mp4">
+                                </video>
+                                <button type="button" class="video-toggle-pill" id="welcomeVideoToggle" aria-pressed="false" aria-label="Video pausieren">❚❚</button>
+                            </div>
+                            <figcaption class="media-caption">Rodeln direkt ab der Haustür</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Zimmer: Randlose 4:3 Bilder, dezente Hover-Pfeile, luftige Typografie -->
+        <section class="rooms-section" id="zimmer">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Unsere Zimmer</h2>
+                    <p>Helle Rückzugsorte mit Balkon und freiem Bergblick. Klicken Sie auf ein Bild für die Vollbildansicht oder öffnen Sie die Detail- und Preistabelle.</p>
+                </div>
+
+                <div class="rooms-layout">
+
+                    <!-- ===== FEATURED: FAMILIENZIMMER ===== -->
+                    <article class="room-card room-card--featured reveal" data-room-id="room3">
+                        <div class="carousel" id="carousel-room3" data-carousel="room3">
+                            <div class="carousel-track" id="track-room3">
+                                <!-- Platzhalter-Innenaufnahmen farblich per .is-graded harmonisiert -->
+                                <div class="carousel-slide is-graded" style="background-image: url('https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=1000&q=80');" data-caption="Familienzimmer: Elternbereich" data-full="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=1600&q=85">
+                                    <span class="slide-caption">Elternbereich</span>
+                                </div>
+                                <div class="carousel-slide is-graded" style="background-image: url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1000&q=80');" data-caption="Familienzimmer: Kinderzimmer" data-full="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1600&q=85">
+                                    <span class="slide-caption">Kinderzimmer</span>
+                                </div>
+                                <div class="carousel-slide is-graded" style="background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1000&q=80');" data-caption="Familienzimmer: Spielecke" data-full="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1600&q=85">
+                                    <span class="slide-caption">Spielecke</span>
+                                </div>
+                                <div class="carousel-slide is-graded" style="background-image: url('https://images.unsplash.com/photo-1620626011761-996317b8d101?w=1000&q=80');" data-caption="Familienzimmer: Badezimmer" data-full="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=1600&q=85">
+                                    <span class="slide-caption">Badezimmer</span>
+                                </div>
+                                <div class="carousel-slide" style="background-image: url('images/zimmer-balkon-editorial.jpg');" data-caption="Familienzimmer: Südbalkon mit Bergblick" data-full="images/zimmer-balkon-editorial.jpg">
+                                    <span class="slide-caption">Südbalkon</span>
+                                </div>
+                            </div>
+                            <button type="button" class="fullscreen-btn" data-lightbox-room="room3" aria-label="Galerie Familienzimmer im Vollbild öffnen">⛶</button>
+                            <button type="button" class="carousel-btn prev" data-carousel-move="room3" data-dir="-1" aria-label="Vorheriges Bild">‹</button>
+                            <button type="button" class="carousel-btn next" data-carousel-move="room3" data-dir="1" aria-label="Nächstes Bild">›</button>
+                            <div class="carousel-indicators" aria-label="Bildauswahl Familienzimmer">
+                                <button type="button" class="indicator active" data-carousel-goto="room3" data-index="0" aria-label="Bild 1"></button>
+                                <button type="button" class="indicator" data-carousel-goto="room3" data-index="1" aria-label="Bild 2"></button>
+                                <button type="button" class="indicator" data-carousel-goto="room3" data-index="2" aria-label="Bild 3"></button>
+                                <button type="button" class="indicator" data-carousel-goto="room3" data-index="3" aria-label="Bild 4"></button>
+                                <button type="button" class="indicator" data-carousel-goto="room3" data-index="4" aria-label="Bild 5"></button>
+                            </div>
+                        </div>
+
+                        <div class="room-info">
+                            <div class="room-head">
+                                <h3>Familienzimmer</h3>
+                                <div class="room-price">ab € 145 <small>/ Nacht</small></div>
+                            </div>
+                            <p class="room-short-desc">Großzügiger Rückzugsort mit separatem Eltern- und Kinderbereich sowie weitem Südbalkon.</p>
+                            <p class="room-meta-quiet">40 m² · 2-4 Personen · 12 m² Balkon</p>
+                            <button type="button" class="expand-btn" id="btn-room3" data-toggle-details="room3" aria-expanded="false" aria-controls="details-room3">
+                                <span class="expand-btn-text">Details &amp; Preise</span>
+                                <span class="arrow" aria-hidden="true">▼</span>
+                            </button>
+                        </div>
+
+                        <div class="room-details" id="details-room3">
+                            <div class="room-details-clip">
+                                <div class="room-details-inner">
+                                    <div class="detail-section">
+                                        <h4>Raumaufteilung</h4>
+                                        <div class="room-layout">
+                                            <div class="layout-item"><strong>40 m²</strong><span>Wohnfläche</span></div>
+                                            <div class="layout-item"><strong>12 m²</strong><span>Südbalkon</span></div>
+                                            <div class="layout-item"><strong>2 Bereiche</strong><span>Eltern &amp; Kinder</span></div>
+                                            <div class="layout-item"><strong>180x200</strong><span>Doppelbett + 2 Einzelbetten</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h4>Ausstattung</h4>
+                                        <ul class="detail-list">
+                                            <li>Elternbereich mit Doppelbett 180x200 cm</li>
+                                            <li>Separater Kinderbereich mit zwei Einzelbetten</li>
+                                            <li>Gemütlicher Wohnbereich mit Schlafcouch</li>
+                                            <li>Spielecke mit Büchern und Brettspielen</li>
+                                            <li>Babybett und Hochstuhl kostenfrei auf Anfrage</li>
+                                        </ul>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h4>Preisübersicht</h4>
+                                        <table class="price-table">
+                                            <thead>
+                                                <tr><th>Belegung</th><th>NS</th><th>HS</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr><td>2 Erw.</td><td>€ 145</td><td>€ 175</td></tr>
+                                                <tr><td>2 Erw. + 1 Kind</td><td>€ 165</td><td>€ 195</td></tr>
+                                                <tr><td>2 Erw. + 2 Kinder</td><td>€ 185</td><td>€ 215</td></tr>
+                                                <tr><td>4 Erw.</td><td>€ 205</td><td>€ 245</td></tr>
+                                            </tbody>
+                                        </table>
+                                        <p class="price-note">Richtwerte (Platzhalter) zzgl. ortsüblicher Gästetaxe.</p>
+                                    </div>
+                                    <div class="room-details-cta">
+                                        <button type="button" class="book-btn-detail" data-inquire-room="Familienzimmer">Familienzimmer anfragen</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ===== DOPPELZIMMER STANDARD ===== -->
+                    <article class="room-card reveal" data-room-id="room1">
+                        <div class="carousel" id="carousel-room1" data-carousel="room1">
+                            <div class="carousel-track" id="track-room1">
+                                <div class="carousel-slide" style="background-image: url('images/zimmer-standard-editorial.jpg');" data-caption="Doppelzimmer Standard: Schlafbereich" data-full="images/zimmer-standard-editorial.jpg">
+                                    <span class="slide-caption">Schlafbereich</span>
+                                </div>
+                                <div class="carousel-slide is-graded" style="background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=900&q=80');" data-caption="Doppelzimmer Standard: Sitzecke" data-full="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1600&q=85">
+                                    <span class="slide-caption">Sitzecke</span>
+                                </div>
+                                <div class="carousel-slide is-graded" style="background-image: url('https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=900&q=80');" data-caption="Doppelzimmer Standard: Badezimmer" data-full="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1600&q=85">
+                                    <span class="slide-caption">Badezimmer</span>
+                                </div>
+                                <div class="carousel-slide" style="background-image: url('images/zimmer-balkon-editorial.jpg');" data-caption="Doppelzimmer Standard: Südbalkon" data-full="images/zimmer-balkon-editorial.jpg">
+                                    <span class="slide-caption">Südbalkon</span>
+                                </div>
+                            </div>
+                            <button type="button" class="fullscreen-btn" data-lightbox-room="room1" aria-label="Galerie Doppelzimmer Standard im Vollbild öffnen">⛶</button>
+                            <button type="button" class="carousel-btn prev" data-carousel-move="room1" data-dir="-1" aria-label="Vorheriges Bild">‹</button>
+                            <button type="button" class="carousel-btn next" data-carousel-move="room1" data-dir="1" aria-label="Nächstes Bild">›</button>
+                            <div class="carousel-indicators" aria-label="Bildauswahl Doppelzimmer Standard">
+                                <button type="button" class="indicator active" data-carousel-goto="room1" data-index="0" aria-label="Bild 1"></button>
+                                <button type="button" class="indicator" data-carousel-goto="room1" data-index="1" aria-label="Bild 2"></button>
+                                <button type="button" class="indicator" data-carousel-goto="room1" data-index="2" aria-label="Bild 3"></button>
+                                <button type="button" class="indicator" data-carousel-goto="room1" data-index="3" aria-label="Bild 4"></button>
+                            </div>
+                        </div>
+
+                        <div class="room-info">
+                            <div class="room-head">
+                                <h3>Doppelzimmer Standard</h3>
+                                <div class="room-price">ab € 85 <small>/ Nacht</small></div>
+                            </div>
+                            <p class="room-short-desc">Ruhiges Doppelzimmer mit heimischem Holzboden, Sitzecke und sonnigem Südbalkon.</p>
+                            <p class="room-meta-quiet">22 m² · 2 Personen · 6 m² Balkon</p>
+                            <button type="button" class="expand-btn" id="btn-room1" data-toggle-details="room1" aria-expanded="false" aria-controls="details-room1">
+                                <span class="expand-btn-text">Details &amp; Preise</span>
+                                <span class="arrow" aria-hidden="true">▼</span>
+                            </button>
+                        </div>
+
+                        <div class="room-details" id="details-room1">
+                            <div class="room-details-clip">
+                                <div class="room-details-inner">
+                                    <div class="detail-section">
+                                        <h4>Raumaufteilung</h4>
+                                        <div class="room-layout">
+                                            <div class="layout-item"><strong>22 m²</strong><span>Wohnfläche</span></div>
+                                            <div class="layout-item"><strong>6 m²</strong><span>Südbalkon</span></div>
+                                            <div class="layout-item"><strong>180x200</strong><span>Doppelbett</span></div>
+                                            <div class="layout-item"><strong>Süd</strong><span>Ausrichtung</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h4>Ausstattung</h4>
+                                        <ul class="detail-list">
+                                            <li>Doppelbett mit hochwertiger Matratze</li>
+                                            <li>Kleiderschrank mit integriertem Safe</li>
+                                            <li>Sitzecke mit zwei Stühlen und Tisch</li>
+                                            <li>Schreibtisch, Leselampe und WLAN</li>
+                                            <li>Warmer Holzboden</li>
+                                        </ul>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h4>Preisübersicht</h4>
+                                        <table class="price-table">
+                                            <thead>
+                                                <tr><th>Saison</th><th>Preis / Nacht</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr><td>Nebensaison</td><td>€ 85</td></tr>
+                                                <tr><td>Hauptsaison</td><td>€ 105</td></tr>
+                                                <tr><td>Weihnachten / Silvester</td><td>€ 130</td></tr>
+                                            </tbody>
+                                        </table>
+                                        <p class="price-note">Richtwerte (Platzhalter) zzgl. ortsüblicher Gästetaxe.</p>
+                                    </div>
+                                    <div>
+                                        <button type="button" class="book-btn-detail" data-inquire-room="Doppelzimmer Standard">Zimmer anfragen</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ===== DOPPELZIMMER KOMFORT ===== -->
+                    <article class="room-card reveal reveal-delay-1" data-room-id="room2">
+                        <div class="carousel" id="carousel-room2" data-carousel="room2">
+                            <div class="carousel-track" id="track-room2">
+                                <div class="carousel-slide" style="background-image: url('images/zimmer-balkon-editorial.jpg');" data-caption="Doppelzimmer Komfort: Panoramabalkon" data-full="images/zimmer-balkon-editorial.jpg">
+                                    <span class="slide-caption">Panoramabalkon</span>
+                                </div>
+                                <div class="carousel-slide is-graded" style="background-image: url('https://images.unsplash.com/photo-1590490360182-c33d57733427?w=900&q=80');" data-caption="Doppelzimmer Komfort: Schlafbereich" data-full="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1600&q=85">
+                                    <span class="slide-caption">Schlafbereich</span>
+                                </div>
+                                <div class="carousel-slide is-graded" style="background-image: url('https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=900&q=80');" data-caption="Doppelzimmer Komfort: Badezimmer" data-full="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=1600&q=85">
+                                    <span class="slide-caption">Badezimmer</span>
+                                </div>
+                                <div class="carousel-slide is-graded" style="background-image: url('https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=900&q=80');" data-caption="Doppelzimmer Komfort: Wohnbereich" data-full="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=1600&q=85">
+                                    <span class="slide-caption">Wohnbereich</span>
+                                </div>
+                                <div class="carousel-slide" style="background-image: url('images/damuels-saison-winter.jpg');" data-caption="Doppelzimmer Komfort: Ausblick Damüls" data-full="images/damuels-saison-winter.jpg">
+                                    <span class="slide-caption">Bergpanorama</span>
+                                </div>
+                            </div>
+                            <button type="button" class="fullscreen-btn" data-lightbox-room="room2" aria-label="Galerie Doppelzimmer Komfort im Vollbild öffnen">⛶</button>
+                            <button type="button" class="carousel-btn prev" data-carousel-move="room2" data-dir="-1" aria-label="Vorheriges Bild">‹</button>
+                            <button type="button" class="carousel-btn next" data-carousel-move="room2" data-dir="1" aria-label="Nächstes Bild">›</button>
+                            <div class="carousel-indicators" aria-label="Bildauswahl Doppelzimmer Komfort">
+                                <button type="button" class="indicator active" data-carousel-goto="room2" data-index="0" aria-label="Bild 1"></button>
+                                <button type="button" class="indicator" data-carousel-goto="room2" data-index="1" aria-label="Bild 2"></button>
+                                <button type="button" class="indicator" data-carousel-goto="room2" data-index="2" aria-label="Bild 3"></button>
+                                <button type="button" class="indicator" data-carousel-goto="room2" data-index="3" aria-label="Bild 4"></button>
+                                <button type="button" class="indicator" data-carousel-goto="room2" data-index="4" aria-label="Bild 5"></button>
+                            </div>
+                        </div>
+
+                        <div class="room-info">
+                            <div class="room-head">
+                                <h3>Doppelzimmer Komfort</h3>
+                                <div class="room-price">ab € 110 <small>/ Nacht</small></div>
+                            </div>
+                            <p class="room-short-desc">Weitläufiges Zimmer mit Sofaecke, Panoramafenster und eigener Kaffee- sowie Teestation.</p>
+                            <p class="room-meta-quiet">30 m² · 2 Personen · 10 m² Balkon</p>
+                            <button type="button" class="expand-btn" id="btn-room2" data-toggle-details="room2" aria-expanded="false" aria-controls="details-room2">
+                                <span class="expand-btn-text">Details &amp; Preise</span>
+                                <span class="arrow" aria-hidden="true">▼</span>
+                            </button>
+                        </div>
+
+                        <div class="room-details" id="details-room2">
+                            <div class="room-details-clip">
+                                <div class="room-details-inner">
+                                    <div class="detail-section">
+                                        <h4>Raumaufteilung</h4>
+                                        <div class="room-layout">
+                                            <div class="layout-item"><strong>30 m²</strong><span>Wohnfläche</span></div>
+                                            <div class="layout-item"><strong>10 m²</strong><span>Panoramabalkon</span></div>
+                                            <div class="layout-item"><strong>200x200</strong><span>King-Size-Bett</span></div>
+                                            <div class="layout-item"><strong>Wohnen</strong><span>Separate Sofaecke</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h4>Ausstattung</h4>
+                                        <ul class="detail-list">
+                                            <li>King-Size-Bett mit Premium-Matratze</li>
+                                            <li>Großzügige Sitzecke mit Sofa</li>
+                                            <li>Panoramafenster mit freiem Bergblick</li>
+                                            <li>Minibar mit regionalen Getränken</li>
+                                            <li>Kaffee- und Teestation</li>
+                                        </ul>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h4>Preisübersicht</h4>
+                                        <table class="price-table">
+                                            <thead>
+                                                <tr><th>Saison</th><th>Preis / Nacht</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr><td>Nebensaison</td><td>€ 110</td></tr>
+                                                <tr><td>Hauptsaison</td><td>€ 135</td></tr>
+                                                <tr><td>Weihnachten / Silvester</td><td>€ 165</td></tr>
+                                            </tbody>
+                                        </table>
+                                        <p class="price-note">Richtwerte (Platzhalter) zzgl. ortsüblicher Gästetaxe.</p>
+                                    </div>
+                                    <div>
+                                        <button type="button" class="book-btn-detail" data-inquire-room="Doppelzimmer Komfort">Zimmer anfragen</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Aktuelle Saison in Damüls: zeigt automatisch nur die aktive Jahreszeit -->
+        <section class="season-spotlight" id="aktuell">
+            <div class="container">
+                <div class="season-spotlight-grid">
+                    <figure class="season-media-box reveal">
+                        <button type="button" class="media-trigger" id="seasonImageTrigger" data-single-lightbox="images/damuels-skitag-editorial.jpg" data-caption="Winter in Damüls: Direkt auf die Ski" aria-label="Saisonbild Damüls vergrößern">
+                            <img id="seasonImage" src="images/damuels-skitag-editorial.jpg" alt="Familie auf Skiern im tiefen Schnee in Damüls mit Blick auf die verschneiten Berge" loading="lazy">
+                        </button>
+                        <figcaption class="media-caption" id="seasonCaption">Aufnahme vor Ort in Damüls im Winter</figcaption>
+                    </figure>
+
+                    <div class="season-copy reveal reveal-delay-1">
+                        <p class="season-label" id="seasonLabel">Aktuelle Saison</p>
+                        <h2 id="seasonTitle">Winter in Damüls</h2>
+                        <p id="seasonLead">Damüls zählt zu den schneereichsten Orten der Alpen. Im Skigebiet Damüls-Mellau erwarten Sie weitläufige Abfahrten, familienfreundliche Hänge und ruhige Winterwege.</p>
+                        <ul class="activity-list" id="seasonActivities">
+                            <li>Skifahren und Snowboarden im Skigebiet Damüls-Mellau</li>
+                            <li>Langlaufen auf gepflegten Höhenloipen</li>
+                            <li>Winterwandern und Schneeschuh-Touren</li>
+                            <li>Rodeln auf der beleuchteten Naturrodelbahn</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Im Haus inklusive: Ruhige, rahmenlose Typografie -->
+        <section class="services-section" id="ausstattung">
+            <div class="container">
+                <div class="services-split">
+                    <div class="section-header reveal">
+                        <h2>Im Haus inklusive</h2>
+                        <p>Durchdachte Details für entspannte Urlaubstage ohne unnötigen Aufwand.</p>
+                    </div>
+
+                    <div class="amenities-grid reveal reveal-delay-1">
+                        <div class="amenity-item">
+                            <h3>Frühstück</h3>
+                            <p>Regionales Frühstück oder täglicher Brötchenservice nach Wunsch.</p>
+                        </div>
+                        <div class="amenity-item">
+                            <h3>Parkplatz am Haus</h3>
+                            <p>Kostenfreie Stellplätze direkt beim Eingang.</p>
+                        </div>
+                        <div class="amenity-item">
+                            <h3>Kostenloses WLAN</h3>
+                            <p>Stabile Verbindung in allen Zimmern und Gemeinschaftsbereichen.</p>
+                        </div>
+                        <div class="amenity-item">
+                            <h3>Aufenthaltsraum</h3>
+                            <p>Gemütlicher Raum für ruhige Abende nach dem Skitag.</p>
+                        </div>
+                        <div class="amenity-item">
+                            <h3>Beheizter Skiraum</h3>
+                            <p>Sicherer Abstellplatz mit eigenem Skischuhtrockner.</p>
+                        </div>
+                        <div class="amenity-item">
+                            <h3>Garten mit Bergblick</h3>
+                            <p>Sonnige Sitzplätze im Freien für warme Nachmittage.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontakt & Anfrage -->
+        <section class="contact-section" id="kontakt">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-details reveal">
+                        <div class="section-header">
+                            <h2>Kontakt und Anfrage</h2>
+                            <p>Teilen Sie uns Ihren Wunschzeitraum mit. Wir melden uns persönlich mit einem unverbindlichen Angebot.</p>
+                        </div>
+
+                        <p class="contact-host">Ferienhaus Haus Stark, Familie Stark</p>
+
+                        <ul class="contact-meta">
+                            <li>
+                                <strong>Adresse</strong>
+                                <span>[Ortsteil / Hausnummer], 6884 Damüls, Vorarlberg</span>
+                            </li>
+                            <li>
+                                <strong>Telefon</strong>
+                                <span>+43 5510 [Telefonnummer]</span>
+                            </li>
+                            <li>
+                                <strong>E-Mail</strong>
+                                <span>info@[haus-stark-damuels].at</span>
+                            </li>
+                            <li>
+                                <strong>Zeiten</strong>
+                                <span>Check-in ab 15:00 Uhr, Check-out bis 10:00 Uhr</span>
+                            </li>
+                        </ul>
+
+                        <p class="contact-note">Die angegebenen Kontaktdaten dienen derzeit als Platzhalter und werden vor Veröffentlichung durch die finalen Hausdaten ersetzt.</p>
+                    </div>
+
+                    <form class="inquiry-form reveal reveal-delay-1" id="inquiryForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="guestName">Ihr Name *</label>
+                                <input type="text" id="guestName" name="name" placeholder="Vor- und Nachname" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="guestEmail">E-Mail-Adresse *</label>
+                                <input type="email" id="guestEmail" name="email" placeholder="name@beispiel.at" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="arrivalDate">Anreise</label>
+                                <input type="date" id="arrivalDate" name="arrival">
+                            </div>
+                            <div class="form-group">
+                                <label for="departureDate">Abreise</label>
+                                <input type="date" id="departureDate" name="departure">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="roomSelect">Zimmerkategorie</label>
+                                <select id="roomSelect" name="room">
+                                    <option value="">Bitte wählen</option>
+                                    <option value="Doppelzimmer Standard">Doppelzimmer Standard</option>
+                                    <option value="Doppelzimmer Komfort">Doppelzimmer Komfort</option>
+                                    <option value="Familienzimmer">Familienzimmer</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="guestCount">Personen</label>
+                                <select id="guestCount" name="guests">
+                                    <option value="1">1 Person</option>
+                                    <option value="2" selected>2 Personen</option>
+                                    <option value="3">3 Personen</option>
+                                    <option value="4">4 Personen</option>
+                                    <option value="5+">5 oder mehr Personen</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guestMessage">Nachricht</label>
+                            <textarea id="guestMessage" name="message" placeholder="Fragen zur Verfügbarkeit, Kinderbett oder Verpflegung"></textarea>
+                        </div>
+
+                        <label class="form-consent">
+                            <input type="checkbox" id="privacyConsent" required>
+                            <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden. *</span>
+                        </label>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Anfrage senden</button>
+                            <span class="form-required-note">* Pflichtfelder</span>
+                        </div>
+
+                        <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Kompakter Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>&copy; <span id="currentYear">2026</span> Ferienhaus Haus Stark, 6884 Damüls</p>
+            <ul class="footer-nav">
+                <li><a href="#home">Start</a></li>
+                <li><a href="#zimmer">Zimmer</a></li>
+                <li><a href="#aktuell">Aktuell</a></li>
+                <li><a href="impressum.html">Impressum</a></li>
+                <li><a href="datenschutz.html">Datenschutz</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- Fullscreen Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vollbild-Bildergalerie">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Galerie schließen">✕</button>
+        <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Vorheriges Bild">‹</button>
+        <div class="lightbox-content">
+            <img class="lightbox-img" id="lightboxImg" src="" alt="">
+        </div>
+        <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Nächstes Bild">›</button>
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+
+    <script src="js/main.js" defer></script>
+</body>
+</html>
