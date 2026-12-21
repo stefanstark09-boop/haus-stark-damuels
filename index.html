@@ -33,7 +33,38 @@
             </ul>
             <button type="button" class="burger" id="burgerBtn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navLinks">☰</button>
         </nav>
+        <div class="scroll-progress" aria-hidden="true">
+            <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+        </div>
     </header>
+
+    <!-- Dezente vertikale Scroll-Abschnittsleiste (Desktop) -->
+    <nav class="scroll-rail is-on-hero" id="scrollRail" aria-label="Seitenabschnitte">
+        <a href="#home" class="scroll-rail-item is-active" data-section="home" aria-label="Start">
+            <span class="scroll-rail-label">Start</span>
+            <span class="scroll-rail-tick" aria-hidden="true"></span>
+        </a>
+        <a href="#willkommen" class="scroll-rail-item" data-section="willkommen" aria-label="Über uns">
+            <span class="scroll-rail-label">Über uns</span>
+            <span class="scroll-rail-tick" aria-hidden="true"></span>
+        </a>
+        <a href="#zimmer" class="scroll-rail-item" data-section="zimmer" aria-label="Zimmer">
+            <span class="scroll-rail-label">Zimmer</span>
+            <span class="scroll-rail-tick" aria-hidden="true"></span>
+        </a>
+        <a href="#aktuell" class="scroll-rail-item" data-section="aktuell" aria-label="Aktuell">
+            <span class="scroll-rail-label">Aktuell</span>
+            <span class="scroll-rail-tick" aria-hidden="true"></span>
+        </a>
+        <a href="#ausstattung" class="scroll-rail-item" data-section="ausstattung" aria-label="Haus">
+            <span class="scroll-rail-label">Haus</span>
+            <span class="scroll-rail-tick" aria-hidden="true"></span>
+        </a>
+        <a href="#kontakt" class="scroll-rail-item" data-section="kontakt" aria-label="Kontakt">
+            <span class="scroll-rail-label">Kontakt</span>
+            <span class="scroll-rail-tick" aria-hidden="true"></span>
+        </a>
+    </nav>
 
     <main>
         <!-- Hero: Großer Cinematic-Drohnenflug über Haus Stark (+ optionaler MP4-Slot) -->

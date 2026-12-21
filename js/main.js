@@ -335,6 +335,74 @@
         observer.observe(sentinel);
     }
 
+    // ===== ANIMIERTER SCROLL-FORTSCHRITT & VERTIKALE ABSCHNITTSLEISTE =====
+    function initScrollIndicators() {
+        const progressBar = document.getElementById('scrollProgressBar');
+        const rail = document.getElementById('scrollRail');
+
+        // Fallback für Browser ohne natives CSS animation-timeline: scroll()
+        const supportsNativeTimeline =
+            typeof CSS !== 'undefined' &&
+            typeof CSS.supports === 'function' &&
+            CSS.supports('animation-timeline', 'scroll()');
+
+        if (progressBar && !supportsNativeTimeline) {
+            let ticking = false;
+            const updateProgress = () => {
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+                progressBar.style.setProperty('--scroll-progress', ratio.toFixed(4));
+                ticking = false;
+            };
+            const onScroll = () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateProgress);
+                    ticking = true;
+                }
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll, { passive: true });
+            updateProgress();
+        }
+
+        if (!rail || !('IntersectionObserver' in window)) return;
+
+        const items = Array.from(rail.querySelectorAll('.scroll-rail-item'));
+        const sectionIds = items.map((item) => item.dataset.section).filter(Boolean);
+        const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+        if (!sections.length) return;
+
+        function setActiveSection(id) {
+            items.forEach((item) => {
+                const active = item.dataset.section === id;
+                item.classList.toggle('is-active', active);
+                if (active) {
+                    item.setAttribute('aria-current', 'true');
+                } else {
+                    item.removeAttribute('aria-current');
+                }
+            });
+            rail.classList.toggle('is-on-hero', id === 'home');
+        }
+
+        const sectionObserver = new IntersectionObserver(
+            (entries) => {
+                const visible = entries
+                    .filter((entry) => entry.isIntersecting)
+                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+                if (visible.length) {
+                    setActiveSection(visible[0].target.id);
+                }
+            },
+            {
+                rootMargin: '-30% 0px -45% 0px',
+                threshold: [0, 0.25, 0.5, 0.75]
+            }
+        );
+
+        sections.forEach((sec) => sectionObserver.observe(sec));
+    }
+
     // ===== WEICHE SCROLL-ÜBERGÄNGE (INTERSECTION OBSERVER) =====
     function initScrollReveals() {
         const revealEls = document.querySelectorAll('.reveal');
@@ -703,6 +771,7 @@
         initHeroMotion();
         initWelcomeVideo();
         initFloatingHeader();
+        initScrollIndicators();
         initScrollReveals();
         initNavigation();
         const lightbox = initLightbox();
