@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Ferienhaus Haus Stark in Damüls (Vorarlberg) auf 1.430 m: ruhige Zimmer, direkte Nähe zu Pisten und Wanderwegen und persönliche Gastfreundschaft im Bregenzerwald.">
     <meta property="og:title" content="Haus Stark, Ferienhaus in Damüls (Vorarlberg)">
     <meta property="og:description" content="Ruhiges Ferienhaus auf 1.430 Metern im Bregenzerwald. Direkt am Schnee, offen für alle Jahreszeiten.">
@@ -42,10 +42,24 @@
             <div class="hero-bg summer" aria-hidden="true"></div>
             <div class="hero-bg autumn" aria-hidden="true"></div>
 
-            <!-- Echtes 720p-Drohnenvideo über Haus Stark (Winter-Hero mit Luftbild-Poster als Fallback) -->
-            <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="images/haus-stark-drone-aerial.jpg" aria-hidden="true">
-                <source src="videos/haus-stark-drone.mp4" type="video/mp4">
-            </video>
+            <!-- Responsives Drohnenvideo: lädt auf Smartphones die leichte Hochformat-Version (2,6 MB), auf Desktop 16:9 (5,9 MB) -->
+            <video
+                class="hero-video"
+                id="heroVideo"
+                autoplay
+                muted
+                loop
+                playsinline
+                webkit-playsinline
+                disablepictureinpicture
+                preload="metadata"
+                poster="images/haus-stark-drone-aerial.jpg"
+                data-src-desktop="videos/haus-stark-drone.mp4"
+                data-src-mobile="videos/haus-stark-drone-mobile.mp4"
+                data-poster-desktop="images/haus-stark-drone-aerial.jpg"
+                data-poster-mobile="images/haus-stark-drone-mobile-poster.jpg"
+                aria-hidden="true"
+            ></video>
 
             <div class="hero-inner">
                 <div class="hero-content">
@@ -100,7 +114,7 @@
 
                         <figure class="media-frame media-frame-offset">
                             <div class="media-video-wrap">
-                                <video class="welcome-video" id="welcomeVideo" autoplay muted loop playsinline preload="metadata" poster="images/haus-stark-rodeln-poster.jpg" aria-label="Schlittenzug startet direkt an der Holztreppe von Haus Stark ins Damülser Winterpanorama">
+                                <video class="welcome-video" id="welcomeVideo" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="metadata" poster="images/haus-stark-rodeln-poster.jpg" aria-label="Schlittenzug startet direkt an der Holztreppe von Haus Stark ins Damülser Winterpanorama">
                                     <source src="videos/haus-stark-rodeln.mp4" type="video/mp4">
                                 </video>
                                 <button type="button" class="video-toggle-pill" id="welcomeVideoToggle" aria-pressed="false" aria-label="Video pausieren">❚❚</button>

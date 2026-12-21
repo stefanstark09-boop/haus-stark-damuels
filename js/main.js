@@ -127,7 +127,7 @@
         }
     }
 
-    // ===== HERO DROHNENVIDEO & KAMERAFAHRT =====
+    // ===== HERO DROHNENVIDEO (RESPONSIV DESKTOP/MOBILE) & KAMERAFAHRT =====
     function initHeroMotion() {
         const hero = document.getElementById('home');
         const toggleBtn = document.getElementById('heroMotionToggle');
@@ -135,8 +135,12 @@
         if (!hero) return;
 
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+        const mobileQuery = window.matchMedia('(max-width: 768px) and (orientation: portrait), (max-width: 600px)');
         const isWinter = () => document.body.classList.contains('season-winter');
         let videoActive = false;
+        let currentSrc = '';
+        let heroInView = true;
 
         function updateToggleLabel(isPaused) {
             if (!toggleBtn) return;
@@ -149,26 +153,69 @@
             toggleBtn.setAttribute('aria-label', label);
         }
 
-        if (video && video.querySelector('source')) {
-            if (reducedMotion) {
+        function applyResponsiveVideoSource() {
+            if (!video) return;
+            const useMobile = mobileQuery.matches;
+            const targetPoster = useMobile ? video.dataset.posterMobile : video.dataset.posterDesktop;
+            const targetSrc = useMobile ? video.dataset.srcMobile : video.dataset.srcDesktop;
+
+            if (targetPoster) {
+                video.poster = targetPoster;
+            }
+
+            // Im Datensparmodus oder bei reduzierter Bewegung kein Video laden
+            if (reducedMotion || saveData || !targetSrc || !isWinter()) {
                 video.pause();
-            } else {
-                const onReady = () => {
-                    videoActive = true;
-                    video.classList.add('is-ready');
-                    if (isWinter()) {
-                        video.play().catch(() => {});
-                    } else {
-                        video.pause();
-                    }
-                    updateToggleLabel(hero.classList.contains('is-paused'));
-                };
-                if (video.readyState >= 2) {
-                    onReady();
+                return;
+            }
+
+            if (currentSrc === targetSrc) return;
+            currentSrc = targetSrc;
+            videoActive = false;
+            video.classList.remove('is-ready');
+
+            const onReady = () => {
+                videoActive = true;
+                video.classList.add('is-ready');
+                if (isWinter() && !hero.classList.contains('is-paused') && heroInView) {
+                    video.play().catch(() => {});
                 } else {
-                    video.addEventListener('canplay', onReady, { once: true });
-                    video.addEventListener('loadeddata', onReady, { once: true });
+                    video.pause();
                 }
+                updateToggleLabel(hero.classList.contains('is-paused'));
+            };
+
+            video.addEventListener('canplay', onReady, { once: true });
+            video.src = targetSrc;
+            video.load();
+        }
+
+        if (video) {
+            applyResponsiveVideoSource();
+
+            if (typeof mobileQuery.addEventListener === 'function') {
+                mobileQuery.addEventListener('change', applyResponsiveVideoSource);
+            } else if (typeof mobileQuery.addListener === 'function') {
+                mobileQuery.addListener(applyResponsiveVideoSource);
+            }
+
+            // Pausiert das Hero-Video automatisch, wenn es aus dem Sichtbereich gescrollt wird (spart Akku & GPU)
+            if ('IntersectionObserver' in window) {
+                const heroObserver = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach((entry) => {
+                            heroInView = entry.isIntersecting;
+                            if (!videoActive || !isWinter() || hero.classList.contains('is-paused')) return;
+                            if (heroInView) {
+                                video.play().catch(() => {});
+                            } else {
+                                video.pause();
+                            }
+                        });
+                    },
+                    { threshold: 0.05 }
+                );
+                heroObserver.observe(hero);
             }
         }
 
@@ -319,12 +366,14 @@
 
     // ===== NAVIGATION / MOBILES MENÜ =====
     function initNavigation() {
+        const header = document.getElementById('siteHeader');
         const burgerBtn = document.getElementById('burgerBtn');
         const navLinks = document.getElementById('navLinks');
         if (!burgerBtn || !navLinks) return;
 
         function setMenuOpen(isOpen) {
             navLinks.classList.toggle('active', isOpen);
+            if (header) header.classList.toggle('is-menu-open', isOpen);
             burgerBtn.setAttribute('aria-expanded', String(isOpen));
             burgerBtn.setAttribute('aria-label', isOpen ? 'Menü schließen' : 'Menü öffnen');
             burgerBtn.textContent = isOpen ? '✕' : '☰';

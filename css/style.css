@@ -138,6 +138,7 @@ textarea {
     top: 0;
     left: 0;
     width: 100%;
+    padding-top: env(safe-area-inset-top);
     z-index: 1000;
     background: transparent;
     border-bottom: 1px solid transparent;
@@ -148,8 +149,9 @@ textarea {
                 backdrop-filter 0.45s var(--ease-editorial);
 }
 
-.site-header.is-scrolled {
-    background: rgba(247, 244, 239, 0.82);
+.site-header.is-scrolled,
+.site-header.is-menu-open {
+    background: rgba(247, 244, 239, 0.88);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border-bottom-color: rgba(30, 33, 30, 0.08);
@@ -1578,16 +1580,22 @@ body.season-winter .hero-video.is-ready {
 }
 
 @media (max-width: 768px) {
+    .navbar {
+        height: 64px;
+    }
+
     .navbar,
     .container,
     .footer-inner,
     .legal-shell {
-        padding-left: 1.4rem;
-        padding-right: 1.4rem;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
     }
 
     .burger {
         display: inline-flex;
+        width: 44px;
+        height: 44px;
     }
 
     .nav-links {
@@ -1595,7 +1603,7 @@ body.season-winter .hero-video.is-ready {
         flex-direction: column;
         align-items: flex-start;
         position: absolute;
-        top: 74px;
+        top: calc(64px + env(safe-area-inset-top));
         left: 0;
         right: 0;
         background: rgba(247, 244, 239, 0.97);
@@ -1603,7 +1611,7 @@ body.season-winter .hero-video.is-ready {
         -webkit-backdrop-filter: blur(18px);
         color: var(--ink);
         border-bottom: 1px solid var(--hairline);
-        padding: 1.5rem 1.4rem 2rem;
+        padding: 1.25rem 1.25rem 1.75rem;
         gap: 1.15rem;
     }
 
@@ -1611,31 +1619,67 @@ body.season-winter .hero-video.is-ready {
         display: flex;
     }
 
+    .nav-links a {
+        padding: 0.2rem 0;
+        font-size: 1rem;
+    }
+
     .nav-links .btn-nav {
         background: var(--accent);
         border-color: var(--accent);
         color: var(--accent-ink);
+        padding: 0.72rem 1.5rem;
+        margin-top: 0.25rem;
     }
 
     .hero {
-        padding: 6rem 1.4rem 3.5rem;
+        min-height: 100svh;
+        min-height: 100dvh;
+        max-height: none;
+        padding: calc(5.5rem + env(safe-area-inset-top)) 1.25rem calc(2.75rem + env(safe-area-inset-bottom));
+    }
+
+    .hero::after {
+        background: linear-gradient(
+            180deg,
+            rgba(20, 24, 22, 0.42) 0%,
+            rgba(20, 24, 22, 0.08) 26%,
+            rgba(20, 24, 22, 0.34) 60%,
+            rgba(20, 24, 22, 0.78) 100%
+        );
     }
 
     .hero-bg.winter {
-        background-position: 70% 48%;
+        background-position: 62% 48%;
     }
 
     .hero-video {
-        object-position: 66% 50%;
+        object-position: center center;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(2.3rem, 9.5vw, 3.1rem);
+        margin-bottom: 0.9rem;
+    }
+
+    .hero-text {
+        font-size: 0.98rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+        gap: 1rem 1.35rem;
     }
 
     .hero-inner {
         flex-direction: column;
         align-items: flex-start;
+        gap: 1.5rem;
     }
 
     .hero-motion-toggle {
         align-self: flex-start;
+        padding: 0.52rem 1rem;
     }
 
     .welcome-section,
@@ -1643,11 +1687,16 @@ body.season-winter .hero-video.is-ready {
     .season-spotlight,
     .services-section,
     .contact-section {
-        padding: 4.5rem 0;
+        padding: 4.25rem 0;
     }
 
     .section-header {
-        margin-bottom: 2.5rem;
+        margin-bottom: 2.25rem;
+    }
+
+    .welcome-facts {
+        gap: 1.5rem 2rem;
+        margin-top: 2rem;
     }
 
     .welcome-media,
@@ -1657,17 +1706,24 @@ body.season-winter .hero-video.is-ready {
         grid-template-columns: 1fr;
     }
 
+    .rooms-layout {
+        gap: 3.5rem;
+    }
+
     .welcome-media .media-trigger,
     .welcome-media .media-video-wrap {
         height: auto;
     }
 
     .welcome-media .media-video-wrap {
-        aspect-ratio: 3 / 4;
+        aspect-ratio: 4 / 5;
+        max-height: 520px;
     }
 
     .video-toggle-pill {
-        opacity: 0.88;
+        opacity: 0.9;
+        width: 40px;
+        height: 40px;
     }
 
     .media-frame-main .media-trigger img {
@@ -1678,12 +1734,12 @@ body.season-winter .hero-video.is-ready {
         aspect-ratio: 3 / 4;
     }
 
-    /* Auf Touch-Geräten dezente Pfeile sichtbar lassen */
+    /* Auf Touch-Geräten dezente Pfeile & Touch-Ziele sauber sichtbar lassen */
     .carousel-btn,
     .fullscreen-btn {
-        opacity: 0.88;
-        width: 36px;
-        height: 36px;
+        opacity: 0.9;
+        width: 40px;
+        height: 40px;
     }
 
     .room-head {
@@ -1691,8 +1747,24 @@ body.season-winter .hero-video.is-ready {
         gap: 0.25rem;
     }
 
+    .room-details-inner {
+        padding: 1.4rem;
+        gap: 1.6rem;
+    }
+
+    .price-table {
+        font-size: 0.85rem;
+    }
+
     .inquiry-form {
-        padding: 1.75rem;
+        padding: 1.5rem;
+    }
+
+    /* Verhindert ungewolltes Auto-Zoomen auf iOS Safari beim Antippen von Feldern */
+    .inquiry-form input,
+    .inquiry-form select,
+    .inquiry-form textarea {
+        font-size: 16px;
     }
 
     .contact-meta li {
@@ -1700,18 +1772,47 @@ body.season-winter .hero-video.is-ready {
         gap: 0.15rem;
     }
 
+    .site-footer {
+        padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+    }
+
     .lightbox-nav {
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
         font-size: 1.35rem;
     }
 
     .lightbox-nav.prev {
-        left: 12px;
+        left: 10px;
     }
 
     .lightbox-nav.next {
-        right: 12px;
+        right: 10px;
+    }
+}
+
+@media (max-width: 768px) and (orientation: portrait), (max-width: 600px) {
+    .hero-bg.winter {
+        background-image: url('../images/haus-stark-drone-mobile-poster.jpg');
+        background-position: center center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-actions {
+        width: 100%;
+    }
+
+    .hero-actions .btn-primary {
+        width: 100%;
+    }
+
+    .form-actions .btn-primary {
+        width: 100%;
+    }
+
+    .room-layout {
+        gap: 0.75rem 1rem;
     }
 }
 
