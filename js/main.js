@@ -7,81 +7,197 @@
 (function () {
     'use strict';
 
+    const isEn = (document.documentElement.lang || 'de').toLowerCase().startsWith('en');
+    const assetPrefix = (document.body && document.body.dataset.assetPrefix) || '';
+
+    const UI = isEn
+        ? {
+              heroVideoPlay: 'Play video',
+              heroVideoPause: 'Pause video',
+              welcomeVideoPlay: 'Play video',
+              welcomeVideoPause: 'Pause video',
+              menuOpen: 'Open menu',
+              menuClose: 'Close menu',
+              lightboxFallbackAlt: 'Haus Stark gallery',
+              detailsShow: 'Details & Prices',
+              detailsHide: 'Hide details',
+              errNameEmail: 'Please enter your name and a valid email address.',
+              errDates: 'The departure date must be after the arrival date.',
+              errConsent: 'Please confirm that you have read the privacy policy.',
+              successMessage: (name, chosenRoom) => {
+                  const roomNote = chosenRoom ? ` for ${chosenRoom}` : '';
+                  return `Thank you, ${name}. Your non-binding inquiry${roomNote} has been checked in draft mode. For live operation, the form will be connected to your mail server.`;
+              }
+          }
+        : {
+              heroVideoPlay: 'Video abspielen',
+              heroVideoPause: 'Video pausieren',
+              welcomeVideoPlay: 'Video abspielen',
+              welcomeVideoPause: 'Video pausieren',
+              menuOpen: 'Menü öffnen',
+              menuClose: 'Menü schließen',
+              lightboxFallbackAlt: 'Haus Stark Galerie',
+              detailsShow: 'Details & Preise',
+              detailsHide: 'Details ausblenden',
+              errNameEmail: 'Bitte geben Sie Ihren Namen und eine gültige E-Mail-Adresse an.',
+              errDates: 'Das Abreisedatum muss nach dem Anreisedatum liegen.',
+              errConsent: 'Bitte bestätigen Sie den Hinweis zur Datenschutzerklärung.',
+              successMessage: (name, chosenRoom) => {
+                  const roomNote = chosenRoom ? ` für ${chosenRoom}` : '';
+                  return `Vielen Dank, ${name}. Ihre unverbindliche Anfrage${roomNote} wurde im Entwurfsmodus geprüft. Für den Live-Betrieb wird das Formular an Ihren Mailserver angebunden.`;
+              }
+          };
+
     // ===== SAISON-KONFIGURATION (ZEIGT AUTOMATISCH NUR DIE AKTUELLE SAISON) =====
-    const SEASON_CONFIG = {
-        winter: {
-            bodyClass: 'season-winter',
-            heroLocation: 'Wintersaison · Damüls, 1.430 m',
-            heroTxt: 'Ruhiges Ferienhaus am Waldrand im Bregenzerwald. Direkt am Schnee, mitten im schneereichsten Dorf der Alpen.',
-            label: 'Aktuell: Wintersaison',
-            title: 'Winter in Damüls',
-            lead: 'Damüls zählt zu den schneereichsten Orten der Alpen. Im Skigebiet Damüls-Mellau erwarten Sie weitläufige Abfahrten, familienfreundliche Hänge und ruhige Winterwege.',
-            image: 'images/damuels-skitag-editorial.jpg',
-            alt: 'Familie auf Skiern im tiefen Schnee in Damüls mit Blick auf die verschneiten Berge',
-            caption: 'Aufnahme vor Ort in Damüls im Winter',
-            lightboxCaption: 'Winter in Damüls: Direkt auf die Ski',
-            activities: [
-                'Skifahren und Snowboarden im Skigebiet Damüls-Mellau',
-                'Langlaufen auf gepflegten Höhenloipen',
-                'Winterwandern und Schneeschuh-Touren',
-                'Rodeln auf der beleuchteten Naturrodelbahn'
-            ]
-        },
-        fruehling: {
-            bodyClass: 'season-spring',
-            heroLocation: 'Frühling · Damüls, 1.430 m',
-            heroTxt: 'Ruhiges Ferienhaus am Waldrand im Bregenzerwald. Wenn der Schnee weicht, erwachen blühende Almwiesen und klare Bergtage.',
-            label: 'Aktuell: Bergfrühling',
-            title: 'Frühling in Damüls',
-            lead: 'Im Frühling zeigen sich Damüls und der Bregenzerwald von ihrer stillen, frischen Seite: erste Krokusse auf den Wiesen, schneebedeckte Gipfel und viel Ruhe am Berg.',
-            image: 'images/damuels-saison-fruehling.jpg',
-            alt: 'Frühlingshafte Almwiesen mit Krokussen und verschneiten Berggipfeln rund um Damüls',
-            caption: 'Bergfrühling rund um Damüls im Bregenzerwald',
-            lightboxCaption: 'Frühling in Damüls: Blühende Wiesen und klare Bergluft',
-            activities: [
-                'Erste Frühlingswanderungen durch blühende Almwiesen',
-                'Krokusblüte und klare Aussichten auf noch verschneite Gipfel',
-                'Ruhige Ausflüge in die Dörfer und Sennereien im Bregenzerwald',
-                'Erholsame Tage abseits der Hauptsaison auf 1.430 Metern'
-            ]
-        },
-        sommer: {
-            bodyClass: 'season-summer',
-            heroLocation: 'Sommersaison · Damüls, 1.430 m',
-            heroTxt: 'Ruhiges Ferienhaus am Waldrand im Bregenzerwald. Ausgangspunkt für rund 300 km Höhenwege und blühende Alpen.',
-            label: 'Aktuell: Sommersaison',
-            title: 'Sommer in Damüls',
-            lead: 'Im Sommer erschließen sich rund um Damüls blühende Alpwiesen, klare Bergseen und bewirtschaftete Hütten im Bregenzerwald.',
-            image: 'images/damuels-saison-sommer.jpg',
-            alt: 'Sommerliche Alpwiesen mit Holzhütte und schroffen Kalkgipfeln rund um Damüls',
-            caption: 'Sommerlandschaft rund um Damüls im Bregenzerwald',
-            lightboxCaption: 'Sommer in Damüls: Alpwiesen und Höhenwege',
-            activities: [
-                'Wandern auf rund 300 km markierten Wegen',
-                'Mountainbike- und E-Bike-Routen ab Damüls',
-                'Einkehr auf traditionellen Alpen und Berghütten',
-                'Bergbahnen und Ausflüge mit der Bregenzerwald Gäste-Card'
-            ]
-        },
-        herbst: {
-            bodyClass: 'season-autumn',
-            heroLocation: 'Herbstzeit · Damüls, 1.430 m',
-            heroTxt: 'Ruhiges Ferienhaus am Waldrand im Bregenzerwald. Goldene Lärchenwälder, klare Fernsicht und ruhige Tage am Berg.',
-            label: 'Aktuell: Herbstzeit',
-            title: 'Herbst in Damüls',
-            lead: 'Wenn sich die Lärchen färben und die Luft besonders klar wird, zeigt sich Damüls von seiner ruhigen, genussvollen Seite.',
-            image: 'images/damuels-saison-herbst.jpg',
-            alt: 'Goldene Lärchen entlang eines Bergwegs mit Talnebel und Gipfeln in Damüls',
-            caption: 'Goldener Berg-Herbst rund um Damüls',
-            lightboxCaption: 'Herbst in Damüls: Goldene Lärchen und Fernsicht',
-            activities: [
-                'Panoramawanderungen bei weiter Herbstfernsicht',
-                'Regionale Küche entlang der Käsestraße Bregenzerwald',
-                'Traditionelle Alpfahrt und herbstliche Dorffeste',
-                'Ruhige Tage zum Abschalten auf 1.430 Metern'
-            ]
-        }
-    };
+    const SEASON_CONFIG = isEn
+        ? {
+              winter: {
+                  bodyClass: 'season-winter',
+                  heroLocation: 'Winter season · Damüls, 1,430 m',
+                  heroTxt: 'Quiet holiday home at the edge of the forest in Bregenzerwald. Right by the snow, in the heart of the snowiest village in the Alps.',
+                  label: 'Currently: Winter season',
+                  title: 'Winter in Damüls',
+                  lead: 'Damüls is among the snowiest villages in the Alps. In the Damüls-Mellau ski area, wide pistes, family-friendly slopes, and quiet winter trails await.',
+                  image: `${assetPrefix}images/damuels-skitag-editorial.jpg`,
+                  alt: 'Family on skis in deep snow in Damüls overlooking snow-covered mountains',
+                  caption: 'Photographed on site in Damüls in winter',
+                  lightboxCaption: 'Winter in Damüls: Straight onto the skis',
+                  activities: [
+                      'Skiing and snowboarding in the Damüls-Mellau ski area',
+                      'Cross-country skiing on groomed high-altitude trails',
+                      'Winter hiking and snowshoe tours',
+                      'Tobogganing on the floodlit natural toboggan run'
+                  ]
+              },
+              fruehling: {
+                  bodyClass: 'season-spring',
+                  heroLocation: 'Spring · Damüls, 1,430 m',
+                  heroTxt: 'Quiet holiday home at the edge of the forest in Bregenzerwald. As the snow recedes, flowering alpine meadows and crisp mountain days awaken.',
+                  label: 'Currently: Alpine spring',
+                  title: 'Spring in Damüls',
+                  lead: 'In spring, Damüls and the Bregenzerwald reveal their calm, fresh side: the first crocuses on the meadows, snow-dusted peaks, and peaceful days in the mountains.',
+                  image: `${assetPrefix}images/damuels-saison-fruehling.jpg`,
+                  alt: 'Spring alpine meadows with crocuses and snow-capped mountain peaks around Damüls',
+                  caption: 'Alpine spring around Damüls in Bregenzerwald',
+                  lightboxCaption: 'Spring in Damüls: Flowering meadows and crisp mountain air',
+                  activities: [
+                      'First spring hikes across flowering alpine meadows',
+                      'Crocus blooms and clear views of snow-capped summits',
+                      'Relaxed excursions to Bregenzerwald villages and alpine dairies',
+                      'Restful days away from peak season at 1,430 meters'
+                  ]
+              },
+              sommer: {
+                  bodyClass: 'season-summer',
+                  heroLocation: 'Summer season · Damüls, 1,430 m',
+                  heroTxt: 'Quiet holiday home at the edge of the forest in Bregenzerwald. Starting point for around 300 km of high-altitude trails and blooming alpine pastures.',
+                  label: 'Currently: Summer season',
+                  title: 'Summer in Damüls',
+                  lead: 'In summer, blooming mountain pastures, clear alpine lakes, and welcoming mountain huts open up all around Damüls in Bregenzerwald.',
+                  image: `${assetPrefix}images/damuels-saison-sommer.jpg`,
+                  alt: 'Summer alpine meadows with a wooden hut and rugged limestone peaks around Damüls',
+                  caption: 'Summer landscape around Damüls in Bregenzerwald',
+                  lightboxCaption: 'Summer in Damüls: Alpine meadows and high-altitude trails',
+                  activities: [
+                      'Hiking along around 300 km of marked trails',
+                      'Mountain bike and e-bike routes starting from Damüls',
+                      'Traditional alpine pastures and mountain huts along the way',
+                      'Cable cars and excursions with the Bregenzerwald Guest Card'
+                  ]
+              },
+              herbst: {
+                  bodyClass: 'season-autumn',
+                  heroLocation: 'Autumn · Damüls, 1,430 m',
+                  heroTxt: 'Quiet holiday home at the edge of the forest in Bregenzerwald. Golden larch forests, crystal-clear views, and unhurried days in the mountains.',
+                  label: 'Currently: Autumn',
+                  title: 'Autumn in Damüls',
+                  lead: 'When the larches turn gold and the air grows crisp and clear, Damüls shows its quiet, unhurried, and flavorful side.',
+                  image: `${assetPrefix}images/damuels-saison-herbst.jpg`,
+                  alt: 'Golden larch trees along a mountain trail with valley mist and peaks in Damüls',
+                  caption: 'Golden mountain autumn around Damüls',
+                  lightboxCaption: 'Autumn in Damüls: Golden larches and wide mountain views',
+                  activities: [
+                      'Panoramic hikes with far-reaching autumn visibility',
+                      'Regional cuisine along the Bregenzerwald Cheese Route',
+                      'Traditional cattle drives and autumn village festivals',
+                      'Peaceful days to unwind at 1,430 meters'
+                  ]
+              }
+          }
+        : {
+              winter: {
+                  bodyClass: 'season-winter',
+                  heroLocation: 'Wintersaison · Damüls, 1.430 m',
+                  heroTxt: 'Ruhiges Ferienhaus am Waldrand im Bregenzerwald. Direkt am Schnee, mitten im schneereichsten Dorf der Alpen.',
+                  label: 'Aktuell: Wintersaison',
+                  title: 'Winter in Damüls',
+                  lead: 'Damüls zählt zu den schneereichsten Orten der Alpen. Im Skigebiet Damüls-Mellau erwarten Sie weitläufige Abfahrten, familienfreundliche Hänge und ruhige Winterwege.',
+                  image: `${assetPrefix}images/damuels-skitag-editorial.jpg`,
+                  alt: 'Familie auf Skiern im tiefen Schnee in Damüls mit Blick auf die verschneiten Berge',
+                  caption: 'Aufnahme vor Ort in Damüls im Winter',
+                  lightboxCaption: 'Winter in Damüls: Direkt auf die Ski',
+                  activities: [
+                      'Skifahren und Snowboarden im Skigebiet Damüls-Mellau',
+                      'Langlaufen auf gepflegten Höhenloipen',
+                      'Winterwandern und Schneeschuh-Touren',
+                      'Rodeln auf der beleuchteten Naturrodelbahn'
+                  ]
+              },
+              fruehling: {
+                  bodyClass: 'season-spring',
+                  heroLocation: 'Frühling · Damüls, 1.430 m',
+                  heroTxt: 'Ruhiges Ferienhaus am Waldrand im Bregenzerwald. Wenn der Schnee weicht, erwachen blühende Almwiesen und klare Bergtage.',
+                  label: 'Aktuell: Bergfrühling',
+                  title: 'Frühling in Damüls',
+                  lead: 'Im Frühling zeigen sich Damüls und der Bregenzerwald von ihrer stillen, frischen Seite: erste Krokusse auf den Wiesen, schneebedeckte Gipfel und viel Ruhe am Berg.',
+                  image: `${assetPrefix}images/damuels-saison-fruehling.jpg`,
+                  alt: 'Frühlingshafte Almwiesen mit Krokussen und verschneiten Berggipfeln rund um Damüls',
+                  caption: 'Bergfrühling rund um Damüls im Bregenzerwald',
+                  lightboxCaption: 'Frühling in Damüls: Blühende Wiesen und klare Bergluft',
+                  activities: [
+                      'Erste Frühlingswanderungen durch blühende Almwiesen',
+                      'Krokusblüte und klare Aussichten auf noch verschneite Gipfel',
+                      'Ruhige Ausflüge in die Dörfer und Sennereien im Bregenzerwald',
+                      'Erholsame Tage abseits der Hauptsaison auf 1.430 Metern'
+                  ]
+              },
+              sommer: {
+                  bodyClass: 'season-summer',
+                  heroLocation: 'Sommersaison · Damüls, 1.430 m',
+                  heroTxt: 'Ruhiges Ferienhaus am Waldrand im Bregenzerwald. Ausgangspunkt für rund 300 km Höhenwege und blühende Alpen.',
+                  label: 'Aktuell: Sommersaison',
+                  title: 'Sommer in Damüls',
+                  lead: 'Im Sommer erschließen sich rund um Damüls blühende Alpwiesen, klare Bergseen und bewirtschaftete Hütten im Bregenzerwald.',
+                  image: `${assetPrefix}images/damuels-saison-sommer.jpg`,
+                  alt: 'Sommerliche Alpwiesen mit Holzhütte und schroffen Kalkgipfeln rund um Damüls',
+                  caption: 'Sommerlandschaft rund um Damüls im Bregenzerwald',
+                  lightboxCaption: 'Sommer in Damüls: Alpwiesen und Höhenwege',
+                  activities: [
+                      'Wandern auf rund 300 km markierten Wegen',
+                      'Mountainbike- und E-Bike-Routen ab Damüls',
+                      'Einkehr auf traditionellen Alpen und Berghütten',
+                      'Bergbahnen und Ausflüge mit der Bregenzerwald Gäste-Card'
+                  ]
+              },
+              herbst: {
+                  bodyClass: 'season-autumn',
+                  heroLocation: 'Herbstzeit · Damüls, 1.430 m',
+                  heroTxt: 'Ruhiges Ferienhaus am Waldrand im Bregenzerwald. Goldene Lärchenwälder, klare Fernsicht und ruhige Tage am Berg.',
+                  label: 'Aktuell: Herbstzeit',
+                  title: 'Herbst in Damüls',
+                  lead: 'Wenn sich die Lärchen färben und die Luft besonders klar wird, zeigt sich Damüls von seiner ruhigen, genussvollen Seite.',
+                  image: `${assetPrefix}images/damuels-saison-herbst.jpg`,
+                  alt: 'Goldene Lärchen entlang eines Bergwegs mit Talnebel und Gipfeln in Damüls',
+                  caption: 'Goldener Berg-Herbst rund um Damüls',
+                  lightboxCaption: 'Herbst in Damüls: Goldene Lärchen und Fernsicht',
+                  activities: [
+                      'Panoramawanderungen bei weiter Herbstfernsicht',
+                      'Regionale Küche entlang der Käsestraße Bregenzerwald',
+                      'Traditionelle Alpfahrt und herbstliche Dorffeste',
+                      'Ruhige Tage zum Abschalten auf 1.430 Metern'
+                  ]
+              }
+          };
 
     const SEASON_ALIASES = {
         winter: 'winter',
@@ -166,10 +282,9 @@
 
         function updateToggleLabel(isPaused) {
             if (!toggleBtn) return;
-            const useVideoLabel = videoActive && isWinter();
-            const label = useVideoLabel
-                ? (isPaused ? 'Video abspielen' : 'Video pausieren')
-                : (isPaused ? 'Kamerafahrt starten' : 'Kamerafahrt pausieren');
+            const showToggle = videoActive && isWinter();
+            toggleBtn.hidden = !showToggle;
+            const label = isPaused ? UI.heroVideoPlay : UI.heroVideoPause;
             toggleBtn.textContent = label;
             toggleBtn.setAttribute('aria-pressed', String(isPaused));
             toggleBtn.setAttribute('aria-label', label);
@@ -185,9 +300,12 @@
                 video.poster = targetPoster;
             }
 
-            // Im Datensparmodus oder bei reduzierter Bewegung kein Video laden
+            // Im Datensparmodus, bei reduzierter Bewegung oder außerhalb des Winters kein Video laden
             if (reducedMotion || saveData || !targetSrc || !isWinter()) {
+                videoActive = false;
+                video.classList.remove('is-ready');
                 video.pause();
+                updateToggleLabel(hero.classList.contains('is-paused'));
                 return;
             }
 
@@ -272,7 +390,7 @@
             if (wrap) wrap.classList.toggle('is-paused', paused);
             if (toggleBtn) {
                 toggleBtn.setAttribute('aria-pressed', String(paused));
-                toggleBtn.setAttribute('aria-label', paused ? 'Video abspielen' : 'Video pausieren');
+                toggleBtn.setAttribute('aria-label', paused ? UI.welcomeVideoPlay : UI.welcomeVideoPause);
                 toggleBtn.textContent = paused ? '▶' : '❚❚';
             }
         }
@@ -465,7 +583,7 @@
             navLinks.classList.toggle('active', isOpen);
             if (header) header.classList.toggle('is-menu-open', isOpen);
             burgerBtn.setAttribute('aria-expanded', String(isOpen));
-            burgerBtn.setAttribute('aria-label', isOpen ? 'Menü schließen' : 'Menü öffnen');
+            burgerBtn.setAttribute('aria-label', isOpen ? UI.menuClose : UI.menuOpen);
             burgerBtn.textContent = isOpen ? '✕' : '☰';
         }
 
@@ -595,7 +713,7 @@
             if (!items.length) return;
             const item = items[currentIndex];
             lightboxImg.src = item.src;
-            lightboxImg.alt = item.caption || 'Haus Stark Galerie';
+            lightboxImg.alt = item.caption || UI.lightboxFallbackAlt;
             lightboxImg.classList.toggle('is-graded', Boolean(item.graded));
             lightboxCaption.textContent = item.caption || '';
 
@@ -697,7 +815,7 @@
                     otherBtn.classList.remove('active');
                     otherBtn.setAttribute('aria-expanded', 'false');
                     const label = otherBtn.querySelector('.expand-btn-text');
-                    if (label) label.textContent = 'Details & Preise';
+                    if (label) label.textContent = UI.detailsShow;
                 });
 
                 if (!isCurrentlyOpen) {
@@ -705,7 +823,7 @@
                     btn.classList.add('active');
                     btn.setAttribute('aria-expanded', 'true');
                     const label = btn.querySelector('.expand-btn-text');
-                    if (label) label.textContent = 'Details ausblenden';
+                    if (label) label.textContent = UI.detailsHide;
                 }
             });
         });
@@ -758,28 +876,47 @@
             const consent = document.getElementById('privacyConsent')?.checked || false;
 
             if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                showFeedback('error', 'Bitte geben Sie Ihren Namen und eine gültige E-Mail-Adresse an.');
+                showFeedback('error', UI.errNameEmail);
                 return;
             }
 
             if (arrival && departure && departure <= arrival) {
-                showFeedback('error', 'Das Abreisedatum muss nach dem Anreisedatum liegen.');
+                showFeedback('error', UI.errDates);
                 return;
             }
 
             if (!consent) {
-                showFeedback('error', 'Bitte bestätigen Sie den Hinweis zur Datenschutzerklärung.');
+                showFeedback('error', UI.errConsent);
                 return;
             }
 
             const chosenRoom = document.getElementById('roomSelect')?.value;
-            const roomNote = chosenRoom ? ` für ${chosenRoom}` : '';
 
-            showFeedback(
-                'success',
-                `Vielen Dank, ${name}. Ihre unverbindliche Anfrage${roomNote} wurde im Entwurfsmodus geprüft. Für den Live-Betrieb wird das Formular an Ihren Mailserver angebunden.`
-            );
+            showFeedback('success', UI.successMessage(name, chosenRoom));
             form.reset();
+        });
+    }
+
+    // ===== SPRACHUMSCHALTER: SAISON-PARAMETER BEIBEHALTEN =====
+    function initLanguageSwitch() {
+        const params = new URLSearchParams(window.location.search);
+        const seasonParam = params.get('season');
+        if (!seasonParam || !SEASON_ALIASES[seasonParam.toLowerCase()]) return;
+
+        document.querySelectorAll('.lang-switch a.lang-link').forEach((link) => {
+            const rawHref = link.getAttribute('href');
+            if (!rawHref) return;
+            try {
+                const url = new URL(rawHref, window.location.href);
+                if (/(^|\/)(index\.html)?$/.test(url.pathname)) {
+                    url.searchParams.set('season', seasonParam);
+                    const hash = url.hash || '';
+                    const [basePath] = rawHref.split(/[?#]/);
+                    link.setAttribute('href', `${basePath}?${url.searchParams.toString()}${hash}`);
+                }
+            } catch {
+                // Ungültige Links unverändert lassen
+            }
         });
     }
 
@@ -790,6 +927,7 @@
         const initialSeason = detectInitialSeason();
         applySeason(initialSeason);
 
+        initLanguageSwitch();
         initHeroMotion();
         initWelcomeVideo();
         initFloatingHeader();

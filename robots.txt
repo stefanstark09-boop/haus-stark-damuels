@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stefanstark09-boop.github.io/haus-stark-damuels/sitemap.xml
