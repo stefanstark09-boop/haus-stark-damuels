@@ -3,7 +3,7 @@
 Moderne, responsive Landing Page für das Ferienhaus **Haus Stark** in Damüls (Vorarlberg) im ruhigen Alpine-Editorial-Stil, vorbereitet für das statische Hosting auf **GitHub Pages**.
 
 ## Enthaltene Dateien für die Veröffentlichung
-- `index.html` – Hauptseite (Hero mit 720p-Drohnenvideo, automatische Saison-Erkennung für Winter/Sommer/Herbst, Zimmer-Galerien mit Fullscreen-Lightbox & aufklappbaren Preistabellen, Rodelvideo, Ausstattung, Anfrageformular)
+- `index.html` – Hauptseite (Hero mit 720p-Drohnenvideo, automatische Saison-Erkennung für Winter/Frühling/Sommer/Herbst, Zimmer-Galerien mit Fullscreen-Lightbox & aufklappbaren Preistabellen, Rodelvideo, Ausstattung, Anfrageformular)
 - `impressum.html` & `datenschutz.html` – Rechtliche Unterseiten (Platzhalter vor Live-Schaltung ausfüllen)
 - `css/style.css` & `js/main.js` – Sauber getrenntes Styling und interaktive Logik ohne externe Build-Tools
 - `images/` & `videos/` – Ausschließlich die optimierten, auf der Website eingebundenen Medien (Rohdaten, alte Entwürfe und das Wasserzeichen-Archivbild sind über `.gitignore` ausgeschlossen)
@@ -35,4 +35,4 @@ Nach ca. 1–2 Minuten ist die Seite erreichbar unter:
 ## Hinweise vor der endgültigen Live-Schaltung
 - Platzhalter-Kontaktdaten in `index.html`, `impressum.html` und `datenschutz.html` durch die finalen Hausdaten ersetzen.
 - Anfrageformular bei Bedarf an einen Formular-Dienst (z. B. Formspree, Web3Forms) oder eigenen Mail-Endpunkt anbinden.
-- URL-Parameter zum Testen der anderen Jahreszeiten: `?season=winter`, `?season=sommer`, `?season=herbst`.
+- URL-Parameter zum Testen der anderen Jahreszeiten: `?season=winter`, `?season=fruehling`, `?season=sommer`, `?season=herbst`.

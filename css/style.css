@@ -78,6 +78,12 @@ body.season-winter {
     --accent-soft: rgba(44, 67, 86, 0.09);
 }
 
+body.season-spring {
+    --accent: #4E6647;
+    --accent-hover: #3B4F35;
+    --accent-soft: rgba(78, 102, 71, 0.09);
+}
+
 body.season-summer {
     --accent: #2F5241;
     --accent-hover: #223D30;
@@ -457,6 +463,11 @@ textarea {
     background-position: 62% 52%;
 }
 
+.hero-bg.spring {
+    background-image: url('../images/damuels-saison-fruehling.jpg');
+    background-position: center 45%;
+}
+
 .hero-bg.summer {
     background-image: url('../images/damuels-saison-sommer.jpg');
     background-position: center 45%;
@@ -480,6 +491,7 @@ textarea {
 }
 
 body.season-winter .hero-bg.winter,
+body.season-spring .hero-bg.spring,
 body.season-summer .hero-bg.summer,
 body.season-autumn .hero-bg.autumn {
     opacity: 1;
@@ -694,9 +706,10 @@ body.season-winter .hero-video.is-ready {
 }
 
 .welcome-facts {
-    display: flex;
-    gap: 2.75rem;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: 1.5rem 2.25rem;
+    align-items: start;
     margin-top: 3rem;
     padding-top: 2rem;
     border-top: 1px solid var(--hairline);
@@ -712,7 +725,9 @@ body.season-winter .hero-video.is-ready {
 }
 
 .fact-item span {
+    display: block;
     font-size: 0.84rem;
+    line-height: 1.45;
     color: var(--ink-muted);
 }
 
@@ -1844,6 +1859,8 @@ body.season-winter .hero-video.is-ready {
     }
 
     .welcome-facts {
+        display: flex;
+        flex-wrap: wrap;
         gap: 1.5rem 2rem;
         margin-top: 2rem;
     }
@@ -1975,6 +1992,7 @@ body.season-winter .hero-video.is-ready {
     }
 
     body.season-winter .hero-bg.winter,
+    body.season-spring .hero-bg.spring,
     body.season-summer .hero-bg.summer,
     body.season-autumn .hero-bg.autumn {
         animation: none !important;

@@ -27,6 +27,24 @@
                 'Rodeln auf der beleuchteten Naturrodelbahn'
             ]
         },
+        fruehling: {
+            bodyClass: 'season-spring',
+            heroLocation: 'Frühling · Damüls, 1.430 m',
+            heroTxt: 'Ruhiges Ferienhaus am Waldrand im Bregenzerwald. Wenn der Schnee weicht, erwachen blühende Almwiesen und klare Bergtage.',
+            label: 'Aktuell: Bergfrühling',
+            title: 'Frühling in Damüls',
+            lead: 'Im Frühling zeigen sich Damüls und der Bregenzerwald von ihrer stillen, frischen Seite: erste Krokusse auf den Wiesen, schneebedeckte Gipfel und viel Ruhe am Berg.',
+            image: 'images/damuels-saison-fruehling.jpg',
+            alt: 'Frühlingshafte Almwiesen mit Krokussen und verschneiten Berggipfeln rund um Damüls',
+            caption: 'Bergfrühling rund um Damüls im Bregenzerwald',
+            lightboxCaption: 'Frühling in Damüls: Blühende Wiesen und klare Bergluft',
+            activities: [
+                'Erste Frühlingswanderungen durch blühende Almwiesen',
+                'Krokusblüte und klare Aussichten auf noch verschneite Gipfel',
+                'Ruhige Ausflüge in die Dörfer und Sennereien im Bregenzerwald',
+                'Erholsame Tage abseits der Hauptsaison auf 1.430 Metern'
+            ]
+        },
         sommer: {
             bodyClass: 'season-summer',
             heroLocation: 'Sommersaison · Damüls, 1.430 m',
@@ -67,6 +85,9 @@
 
     const SEASON_ALIASES = {
         winter: 'winter',
+        fruehling: 'fruehling',
+        'frühling': 'fruehling',
+        spring: 'fruehling',
         sommer: 'sommer',
         summer: 'sommer',
         herbst: 'herbst',
@@ -82,7 +103,8 @@
 
         const month = new Date().getMonth() + 1;
         if (month === 11 || month === 12 || month <= 3) return 'winter';
-        if (month >= 4 && month <= 8) return 'sommer';
+        if (month === 4 || month === 5) return 'fruehling';
+        if (month >= 6 && month <= 8) return 'sommer';
         return 'herbst';
     }
 
@@ -95,7 +117,7 @@
         const key = SEASON_CONFIG[seasonKey] ? seasonKey : 'winter';
         const cfg = SEASON_CONFIG[key];
 
-        document.body.classList.remove('season-winter', 'season-summer', 'season-autumn');
+        document.body.classList.remove('season-winter', 'season-spring', 'season-summer', 'season-autumn');
         document.body.classList.add(cfg.bodyClass);
 
         setTextIfExists('heroLocation', cfg.heroLocation);
